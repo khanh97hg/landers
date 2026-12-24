@@ -19,7 +19,9 @@ The link as given carries MGID macros (`{click_id}`, `{click_price}`, ...). MGID
   campaign, the buttons must use RedTrack's lander click URL instead, or visitors loop.
 - RedTrack only sees visitors who click a button. Read total spend and lander CTR in MGID.
 - `sub=<angle>` may not show in RedTrack reports; `sub1` (campaign) and `sub2` (teaser) also tell the angles apart.
-- Not tested: the tracking domain was blocked from the build environment.
+- Tested Dec 24, 2026 with two server clicks: the link goes straight to MaxBounty offer 26462, but RedTrack passed
+  `S2=000000000000000000000000` (a zero click ID), with and without our `sub` tag. Either RedTrack ignores server traffic
+  or clicks aren't being recorded. Check with a real phone click before spending.
 
 ### Policy check: MGID
 - MGID lists financial products and services as **restricted**: transparent, risks disclosed, no misleading claims.

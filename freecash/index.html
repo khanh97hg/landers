@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Dashboard: Freecash SOI (US, UK)</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Sora,system-ui,sans-serif;background:#070b14;color:#dbe4f0;line-height:1.6;min-height:100vh;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(140px);z-index:0;pointer-events:none}
+.b1{width:480px;height:480px;background:#2e7d32;opacity:.3;top:-200px;left:-160px}
+.b2{width:420px;height:420px;background:#3b62c4;opacity:.22;top:-160px;right:-140px}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:40px 20px 70px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7ee085,#2e7d32);display:flex;align-items:center;justify-content:center;font-weight:800;color:#06210b}
+.wm{font-weight:800;font-size:15px;color:#fff}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(46,125,50,.14);color:#7ee085;border:1px solid rgba(46,125,50,.4);padding:6px 15px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#7ee085;box-shadow:0 0 10px #7ee085;animation:p 1.8s infinite}
+@keyframes p{50%{opacity:.35}}
+h1{font-size:clamp(32px,6vw,50px);font-weight:800;letter-spacing:-1.4px;line-height:1.08;margin:18px 0 10px;background:linear-gradient(100deg,#fff 25%,#8fa6c4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#7d8fa8;font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 34px}
+.chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:7px 13px;border-radius:10px;font-size:12px;color:#a8bad0}
+.chip b{color:#fff}
+h2{font-size:13px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#7d8fa8;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.card{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--c);border-radius:18px;padding:20px;transition:transform .2s,background .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.07);border-color:var(--c)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.badge{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--c);background:rgba(255,255,255,.06);border:1px solid var(--c)}
+.nm{font-weight:700;color:#fff;flex:1}
+.go{font-size:12px;color:var(--c);font-weight:700}
+.card p{font-size:13.5px;color:#a8bad0;margin-bottom:12px}
+.thumb{display:block;margin:-20px -20px 14px;aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border-radius:15px 15px 0 0;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card code{display:block;font-size:11px;color:#6b7f9a;word-break:break-all;background:rgba(0,0,0,.25);padding:8px 10px;border-radius:8px}
+.panel{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px;margin-bottom:40px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{font-family:inherit;font-size:13.5px;font-weight:700;color:#a8bad0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:9px 18px;border-radius:30px;cursor:pointer}
+.tab.on{color:#070b14;background:var(--c);border-color:var(--c)}
+.pane{display:none}.pane.on{display:block}
+.lp{font-size:12.5px;color:#7d8fa8;margin-bottom:14px}.lp a{color:#7ee085}
+.grp{margin-bottom:20px}
+.grp h4{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8fa6c4;margin-bottom:8px}
+.grp ul{list-style:none;display:grid;gap:8px}
+.grp li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 14px}
+.grp .t{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;color:#dbe4f0}
+.cp{font-family:inherit;flex:0 0 auto;font-size:11.5px;font-weight:700;color:#7ee085;background:rgba(126,224,133,.1);border:1px solid rgba(126,224,133,.35);border-radius:8px;padding:6px 11px;cursor:pointer}
+.cp.done{color:#070b14;background:#7ee085}
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px}
+.sc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;opacity:.55}
+.sc.on{opacity:1;background:rgba(126,224,133,.07);border-color:rgba(126,224,133,.35)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px}.sh b{color:#fff;font-size:13.5px}
+.dots{font-size:12px;font-weight:700;color:#7ee085}.sc p{font-size:12px;color:#a8bad0}
+.adimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:6px}.adimg{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px;margin:0;min-width:0}.adimg img{width:100%;border-radius:8px;display:block;background:#0b1220}.adimg figcaption{font-size:11.5px;color:#a8bad0;margin:8px 0 0;line-height:1.4}.adimg figcaption b{color:#fff}.dl{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.dl a{font-size:11.5px;font-weight:700;color:#7ee085;background:rgba(126,224,133,.1);border:1px solid rgba(126,224,133,.35);border-radius:8px;padding:6px 10px;text-decoration:none}
+.srcl{font-size:12px;color:#6b7f9a;margin-bottom:34px}.srcl a{color:#7ee085}
+@media(max-width:760px){.why{grid-template-columns:1fr 1fr}}
+.notice{background:rgba(59,98,196,.12);border:1px solid rgba(96,165,250,.35);border-radius:14px;padding:14px 16px;font-size:13.5px;color:#c4d2e6;margin-bottom:10px}.notice b{color:#93c5fd}.notice.warn{background:rgba(250,204,21,.07);border-color:rgba(250,204,21,.35)}.notice.warn b{color:#fde68a}.notices{margin:-10px 0 34px}.fmt{display:inline-block;font-size:11px;font-weight:700;color:#c4d2e6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:3px 10px;margin:0 0 10px}.why{margin-bottom:34px!important}.foot{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);text-align:center;font-size:11.5px;color:#4e5f78}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+<div class="top"><div class="mark">C</div><span class="wm">Campaign Agent</span></div>
+<span class="tag"><span class="dot"></span>Testing</span>
+<h1>Freecash SOI (US, UK)</h1>
+<p class="sub">Free sign-up for a rewards site with games, apps and surveys (offer ID 26175). Research picked 3 of 5 angles: 1 advertorial and 2 quiz pages, with native ad copy and image ads ready for approval.</p>
+<div class="meta"><span class="chip">Launched &middot; <b>Dec 24, 2026</b></span><span class="chip">Vertical &middot; <b>BizOpp (rewards / surveys)</b></span><span class="chip">EPC &middot; <b>$0.52</b></span><span class="chip">Payout &middot; <b>$6.00 per lead (SOI)</b></span><span class="chip">Daily cap &middot; <b>25 leads</b></span><span class="chip">Test budget &middot; <b>$50</b></span><span class="chip">Geo &middot; <b>US, UK</b></span><span class="chip">Traffic &middot; <b>Adsterra Native Banner</b></span><span class="chip">Affiliate link &middot; <b>Live (BeMob)</b></span></div>
+<div class="notices">
+<div class="notice warn"><b>Get creatives approved first:</b> the offer says "Must submit creatives for approval". Send your network manager the <a href="ads/native-320x240.zip" style="color:#93c5fd">image zip</a>, the titles below and the 3 lander links, and wait for a yes before spending.</div>
+<div class="notice warn"><b>Use the macro URL in Adsterra:</b> Adsterra fills <code>##PLACEMENT_ID##</code> and the other macros only in the ad's own target URL. Set each ad's URL to the lander <b>plus the macros</b> ("Adsterra ad target URL" in each tab). The pages pass them on to BeMob; the CTAs use the clean BeMob link with <code>?sub=&lt;angle&gt;</code>.</div>
+<div class="notice warn"><b>Brand risk to know about:</b> Apple and Google removed the Freecash app in April 2026 over misleading marketing, and the company blamed affiliate ads. It is back on both (Google Play in May, iOS in June). Expect closer checks on affiliates, so don't add earnings claims, "get paid to watch / scroll" lines or TikTok branding.</div>
+<div class="notice"><b>Offer rules:</b> US and UK only, ages 21–55, all devices, cap of 25 leads a day. Allowed: contextual, display, search, social, native, mobile ads. Not allowed: email, incentivized traffic, brand bidding. Pop, push and Social Bar aren't on the allowed list, so run <b>Native Banner only</b>.</div>
+<div class="notice"><b>Policy check:</b> no Adsterra rule against survey or rewards offers was found, but its full advertiser policy couldn't be opened from here. Confirm with your Adsterra manager. Pages and ads make no income claims and are marked as advertising (UK ad rules require that too).</div>
+<div class="notice"><b>Publisher name:</b> "Pocket Time Notes" is on all 3 pages, the logo and the legal pages. Rename it to match your domain with <code>/swap-logo freecash &lt;name&gt;</code>.</div>
+</div>
+<h2>Why these angles</h2>
+<div class="why">
+<div class="sc on"><div class="sh"><b>Pain Point</b><span class="dots">4/5</span></div><p>Late screen-outs and missed small print are the top complaints; honesty earns trust here.</p></div>
+<div class="sc on"><div class="sh"><b>Curiosity</b><span class="dots">5/5</span></div><p>&quot;Which would you test first?&quot; is a light open loop that the offer&#x27;s task list closes.</p></div>
+<div class="sc"><div class="sh"><b>Social Proof</b><span class="dots">3/5</span></div><p>Skipped: the company publishes user numbers, but press reports of fake ratings make them a weak lead.</p></div>
+<div class="sc"><div class="sh"><b>Fear</b><span class="dots">1/5</span></div><p>Skipped: there is no real consequence of not joining a rewards site.</p></div>
+<div class="sc on"><div class="sh"><b>Direct Benefit</b><span class="dots">4/5</span></div><p>Clear and true with no amounts: one free account, several task types, PayPal or gift cards.</p></div>
+</div>
+<h2>Landing pages</h2>
+<div class="cards">
+<a class="card" href="https://khanh97hg.github.io/landers/freecash/pain.html" target="_blank" rel="noopener" style="--c:#fb923c">
+<span class="thumb"><img src="https://khanh97hg.github.io/landers/freecash/img/pain-hero.webp" alt="" onerror="this.style.opacity=0"></span><div class="ch"><span class="badge">A</span><span class="nm">Pain Point Lander</span><span class="go">Open &#8599;</span></div><span class="fmt">Advertorial</span>
+<p>Late screen-outs and missed small print, then what to check before joining a rewards site.</p><code>https://khanh97hg.github.io/landers/freecash/pain.html</code></a>
+<a class="card" href="https://khanh97hg.github.io/landers/freecash/curiosity.html" target="_blank" rel="noopener" style="--c:#38bdf8">
+<span class="thumb"><img src="https://khanh97hg.github.io/landers/freecash/img/curiosity-hero.webp" alt="" onerror="this.style.opacity=0"></span><div class="ch"><span class="badge">B</span><span class="nm">Curiosity Lander</span><span class="go">Open &#8599;</span></div><span class="fmt">Quiz</span>
+<p>&quot;Game, app or survey: which would you test first?&quot; Picture grid, 4 quick taps.</p><code>https://khanh97hg.github.io/landers/freecash/curiosity.html</code></a>
+<a class="card" href="https://khanh97hg.github.io/landers/freecash/benefit.html" target="_blank" rel="noopener" style="--c:#4ade80">
+<span class="thumb"><img src="https://khanh97hg.github.io/landers/freecash/img/benefit-hero.webp" alt="" onerror="this.style.opacity=0"></span><div class="ch"><span class="badge">C</span><span class="nm">Direct Benefit Lander</span><span class="go">Open &#8599;</span></div><span class="fmt">Quiz</span>
+<p>One free account for games, apps and surveys; choose a reward such as PayPal or gift cards.</p><code>https://khanh97hg.github.io/landers/freecash/benefit.html</code></a>
+</div>
+<h2>Ad copy</h2>
+<div class="panel"><div class="tabs">
+<button class="tab on" data-t="pain" type="button" style="--c:#fb923c">Pain Point</button>
+<button class="tab" data-t="curiosity" type="button" style="--c:#38bdf8">Curiosity</button>
+<button class="tab" data-t="benefit" type="button" style="--c:#4ade80">Direct Benefit</button>
+</div>
+<div class="pane on" id="p-pain"><div class="lp">Lands on <a href="https://khanh97hg.github.io/landers/freecash/pain.html" target="_blank" rel="noopener">pain.html</a></div>
+<div class="grp"><h4>Image ads</h4><div class="adimgs">
+<figure class="adimg"><img src="ads/native/pain-a-320x240.jpg" alt="" loading="lazy"><figcaption><b>Adsterra Native 320×240</b><br>Title: Screened Out Again? What to Check Before the Next App (53)</figcaption>
+<div class="dl"><a href="ads/native/pain-a-320x240.jpg" download>Download</a></div></figure>
+<figure class="adimg"><img src="ads/native/pain-b-320x240.jpg" alt="" loading="lazy"><figcaption><b>Adsterra Native 320×240</b><br>Title: Rewards Apps: The Small Print Most People Miss (46)</figcaption>
+<div class="dl"><a href="ads/native/pain-b-320x240.jpg" download>Download</a></div></figure>
+<figure class="adimg"><img src="ads/img/pain-native-16x9.webp" alt="" loading="lazy"><figcaption><b>Native 16:9</b><br>Taboola / Outbrain, no text</figcaption>
+<div class="dl"><a href="ads/img/pain-native-16x9.webp" download>Download</a></div></figure>
+</div></div>
+
+<div class="grp"><h4>Adsterra ad target URL (with macros)</h4><ul><li><span class="t">https://khanh97hg.github.io/landers/freecash/pain.html?subid=##SUB_ID_SHORT(action)##&amp;placement_id=##PLACEMENT_ID##&amp;campaign_id=##CAMPAIGN_ID##&amp;banner_id=##BANNER_ID##&amp;country_code=##COUNTRY_CODE##&amp;device_brand=##DEVICE_BRAND##&amp;browser_name=##BROWSER_NAME##&amp;user_os=##USER_OS##&amp;remote_country=##REMOTE_COUNTRY##&amp;remote_language=##REMOTE_LANGUAGE##&amp;useragent=##USERAGENT##</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Hooks (under 15 words)</h4><ul><li><span class="t">Screened out at the last question again? Check this first.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Rewards apps have rules. Most people find them too late.</span><button class="cp" type="button">Copy</button></li><li><span class="t">The survey said &quot;not a match.&quot; It isn&#x27;t you.</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>PAS body (Pain → Agitate → Solution)</h4><ul><li><span class="t">Pain: You answer page after page, then the survey says you&#x27;re not a match. Agitate: You try a game task instead and find out at the end that it was for new players only. Solution: Look for a rewards site that offers games, apps and surveys in one free account, and read each task&#x27;s terms before you start. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Native: headlines (≤60 characters)</h4><ul><li><span class="t">Screened Out Again? What to Check Before the Next App</span><button class="cp" type="button">Copy</button></li><li><span class="t">Rewards Apps: The Small Print Most People Miss</span><button class="cp" type="button">Copy</button></li><li><span class="t">Why Surveys Say &quot;Not a Match&quot; (And What to Try Instead)</span><button class="cp" type="button">Copy</button></li><li><span class="t">Before You Join a Rewards Site, Check These 4 Things</span><button class="cp" type="button">Copy</button></li><li><span class="t">Tired of Survey Screen-Outs? Try Games and Apps Too</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Native: description and brand name</h4><ul><li><span class="t">Free to join. Adults 21+. Rewards vary.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Pocket Time Notes</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+</div>
+<div class="pane" id="p-curiosity"><div class="lp">Lands on <a href="https://khanh97hg.github.io/landers/freecash/curiosity.html" target="_blank" rel="noopener">curiosity.html</a></div>
+<div class="grp"><h4>Image ads</h4><div class="adimgs">
+<figure class="adimg"><img src="ads/native/curiosity-a-320x240.jpg" alt="" loading="lazy"><figcaption><b>Adsterra Native 320×240</b><br>Title: Game, App or Survey: Which Would You Test First? (48)</figcaption>
+<div class="dl"><a href="ads/native/curiosity-a-320x240.jpg" download>Download</a></div></figure>
+<figure class="adimg"><img src="ads/native/curiosity-b-320x240.jpg" alt="" loading="lazy"><figcaption><b>Adsterra Native 320×240</b><br>Title: Studios Want Everyday People to Test Their Games (48)</figcaption>
+<div class="dl"><a href="ads/native/curiosity-b-320x240.jpg" download>Download</a></div></figure>
+<figure class="adimg"><img src="ads/img/curiosity-native-16x9.webp" alt="" loading="lazy"><figcaption><b>Native 16:9</b><br>Taboola / Outbrain, no text</figcaption>
+<div class="dl"><a href="ads/img/curiosity-native-16x9.webp" download>Download</a></div></figure>
+</div></div>
+
+<div class="grp"><h4>Adsterra ad target URL (with macros)</h4><ul><li><span class="t">https://khanh97hg.github.io/landers/freecash/curiosity.html?subid=##SUB_ID_SHORT(action)##&amp;placement_id=##PLACEMENT_ID##&amp;campaign_id=##CAMPAIGN_ID##&amp;banner_id=##BANNER_ID##&amp;country_code=##COUNTRY_CODE##&amp;device_brand=##DEVICE_BRAND##&amp;browser_name=##BROWSER_NAME##&amp;user_os=##USER_OS##&amp;remote_country=##REMOTE_COUNTRY##&amp;remote_language=##REMOTE_LANGUAGE##&amp;useragent=##USERAGENT##</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Hooks (under 15 words)</h4><ul><li><span class="t">Game, app or survey: which would you test first?</span><button class="cp" type="button">Copy</button></li><li><span class="t">Game studios want everyday players to try their games. Here&#x27;s how.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Ever wondered who tests new apps? People like you.</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>PAS body (Pain → Agitate → Solution)</h4><ul><li><span class="t">Pain: New games and apps appear every day, and most disappear without anyone noticing. Agitate: The studios behind them need everyday people to try them, yet hardly anyone knows how that works. Solution: Pick what you&#x27;d test first, answer 4 quick taps and see the tasks on a free rewards site. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Native: headlines (≤60 characters)</h4><ul><li><span class="t">Game, App or Survey: Which Would You Test First?</span><button class="cp" type="button">Copy</button></li><li><span class="t">Studios Want Everyday People to Test Their Games</span><button class="cp" type="button">Copy</button></li><li><span class="t">Who Actually Tests New Apps? The Answer Is Simple</span><button class="cp" type="button">Copy</button></li><li><span class="t">Pick One: What Would You Try Out First?</span><button class="cp" type="button">Copy</button></li><li><span class="t">How Do People Get to Test New Games? Take a Look</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Native: description and brand name</h4><ul><li><span class="t">4 quick taps. Free to join. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Pocket Time Notes</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+</div>
+<div class="pane" id="p-benefit"><div class="lp">Lands on <a href="https://khanh97hg.github.io/landers/freecash/benefit.html" target="_blank" rel="noopener">benefit.html</a></div>
+<div class="grp"><h4>Image ads</h4><div class="adimgs">
+<figure class="adimg"><img src="ads/native/benefit-a-320x240.jpg" alt="" loading="lazy"><figcaption><b>Adsterra Native 320×240</b><br>Title: Games, Apps and Surveys in One Free Account (43)</figcaption>
+<div class="dl"><a href="ads/native/benefit-a-320x240.jpg" download>Download</a></div></figure>
+<figure class="adimg"><img src="ads/native/benefit-b-320x240.jpg" alt="" loading="lazy"><figcaption><b>Adsterra Native 320×240</b><br>Title: Spare Minutes? Try Games and Apps for Rewards (45)</figcaption>
+<div class="dl"><a href="ads/native/benefit-b-320x240.jpg" download>Download</a></div></figure>
+<figure class="adimg"><img src="ads/img/benefit-native-16x9.webp" alt="" loading="lazy"><figcaption><b>Native 16:9</b><br>Taboola / Outbrain, no text</figcaption>
+<div class="dl"><a href="ads/img/benefit-native-16x9.webp" download>Download</a></div></figure>
+</div></div>
+
+<div class="grp"><h4>Adsterra ad target URL (with macros)</h4><ul><li><span class="t">https://khanh97hg.github.io/landers/freecash/benefit.html?subid=##SUB_ID_SHORT(action)##&amp;placement_id=##PLACEMENT_ID##&amp;campaign_id=##CAMPAIGN_ID##&amp;banner_id=##BANNER_ID##&amp;country_code=##COUNTRY_CODE##&amp;device_brand=##DEVICE_BRAND##&amp;browser_name=##BROWSER_NAME##&amp;user_os=##USER_OS##&amp;remote_country=##REMOTE_COUNTRY##&amp;remote_language=##REMOTE_LANGUAGE##&amp;useragent=##USERAGENT##</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Hooks (under 15 words)</h4><ul><li><span class="t">Games, apps and surveys in one free account.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Spare minutes on the train? Try a game, choose a reward.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Test a game, pick PayPal or a gift card. Free to join.</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>PAS body (Pain → Agitate → Solution)</h4><ul><li><span class="t">Pain: Spare minutes go by in the queue, on the train and on the sofa. Agitate: Most apps give you nothing back for that time. Solution: One free account with games, apps and surveys. Pick a task, finish it under its terms and choose a reward such as PayPal or gift cards. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Native: headlines (≤60 characters)</h4><ul><li><span class="t">Games, Apps and Surveys in One Free Account</span><button class="cp" type="button">Copy</button></li><li><span class="t">Spare Minutes? Try Games and Apps for Rewards</span><button class="cp" type="button">Copy</button></li><li><span class="t">Test Games and Apps, Choose Your Reward</span><button class="cp" type="button">Copy</button></li><li><span class="t">Free to Join: Pick a Game, an App or a Survey</span><button class="cp" type="button">Copy</button></li><li><span class="t">PayPal or Gift Card? Pick a Task, Pick a Reward</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+<div class="grp"><h4>Native: description and brand name</h4><ul><li><span class="t">Free to join. PayPal or gift cards. 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Pocket Time Notes</span><button class="cp" type="button">Copy</button></li></ul></div>
+
+</div>
+</div>
+<p class="foot">Generated by the Campaign Agent &middot; Claude Code</p>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+document.querySelectorAll('.tab,.pane').forEach(function(e){e.classList.remove('on')});
+t.classList.add('on');document.getElementById('p-'+t.dataset.t).classList.add('on');})});
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+var txt=b.previousElementSibling.textContent;
+var done=function(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1400)};
+if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,function(){})}})});
+</script>
+</body>
+</html>

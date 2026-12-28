@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Dashboard: Freecash SOI (US, UK), Meta</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Sora,system-ui,sans-serif;background:#070b14;color:#dbe4f0;line-height:1.6;min-height:100vh;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(140px);z-index:0;pointer-events:none}
+.b1{width:480px;height:480px;background:#2e7d32;opacity:.3;top:-200px;left:-160px}
+.b2{width:420px;height:420px;background:#3b62c4;opacity:.22;top:-160px;right:-140px}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:40px 20px 70px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7ee085,#2e7d32);display:flex;align-items:center;justify-content:center;font-weight:800;color:#06210b}
+.wm{font-weight:800;font-size:15px;color:#fff}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(46,125,50,.14);color:#7ee085;border:1px solid rgba(46,125,50,.4);padding:6px 15px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#7ee085;box-shadow:0 0 10px #7ee085;animation:p 1.8s infinite}
+@keyframes p{50%{opacity:.35}}
+h1{font-size:clamp(32px,6vw,50px);font-weight:800;letter-spacing:-1.4px;line-height:1.08;margin:18px 0 10px;background:linear-gradient(100deg,#fff 25%,#8fa6c4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#7d8fa8;font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 34px}
+.chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);padding:7px 13px;border-radius:10px;font-size:12px;color:#a8bad0}
+.chip b{color:#fff}
+h2{font-size:13px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#7d8fa8;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.card{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--c);border-radius:18px;padding:20px;transition:transform .2s,background .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.07);border-color:var(--c)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.badge{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--c);background:rgba(255,255,255,.06);border:1px solid var(--c)}
+.nm{font-weight:700;color:#fff;flex:1}
+.go{font-size:12px;color:var(--c);font-weight:700}
+.card p{font-size:13.5px;color:#a8bad0;margin-bottom:12px}
+.thumb{display:block;margin:-20px -20px 14px;aspect-ratio:16/9;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border-radius:15px 15px 0 0;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card code{display:block;font-size:11px;color:#6b7f9a;word-break:break-all;background:rgba(0,0,0,.25);padding:8px 10px;border-radius:8px}
+.panel{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px;margin-bottom:40px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{font-family:inherit;font-size:13.5px;font-weight:700;color:#a8bad0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:9px 18px;border-radius:30px;cursor:pointer}
+.tab.on{color:#070b14;background:var(--c);border-color:var(--c)}
+.pane{display:none}.pane.on{display:block}
+.lp{font-size:12.5px;color:#7d8fa8;margin-bottom:14px}.lp a{color:#7ee085}
+.grp{margin-bottom:20px}
+.grp h4{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8fa6c4;margin-bottom:8px}
+.grp ul{list-style:none;display:grid;gap:8px}
+.grp li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 14px}
+.grp .t{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line;font-size:14px;color:#dbe4f0}
+.cp{font-family:inherit;flex:0 0 auto;font-size:11.5px;font-weight:700;color:#7ee085;background:rgba(126,224,133,.1);border:1px solid rgba(126,224,133,.35);border-radius:8px;padding:6px 11px;cursor:pointer}
+.cp.done{color:#070b14;background:#7ee085}
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px}
+.sc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;opacity:.55}
+.sc.on{opacity:1;background:rgba(126,224,133,.07);border-color:rgba(126,224,133,.35)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px}.sh b{color:#fff;font-size:13.5px}
+.dots{font-size:12px;font-weight:700;color:#7ee085}.sc p{font-size:12px;color:#a8bad0}
+.adimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:6px}.adimg{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px;margin:0;min-width:0}.adimg img{width:100%;border-radius:8px;display:block;background:#0b1220}.adimg figcaption{font-size:11.5px;color:#a8bad0;margin:8px 0 0;line-height:1.4}.adimg figcaption b{color:#fff}.dl{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.dl a{font-size:11.5px;font-weight:700;color:#7ee085;background:rgba(126,224,133,.1);border:1px solid rgba(126,224,133,.35);border-radius:8px;padding:6px 10px;text-decoration:none}
+.srcl{font-size:12px;color:#6b7f9a;margin-bottom:34px}.srcl a{color:#7ee085}
+@media(max-width:760px){.why{grid-template-columns:1fr 1fr}}
+.notice{background:rgba(59,98,196,.12);border:1px solid rgba(96,165,250,.35);border-radius:14px;padding:14px 16px;font-size:13.5px;color:#c4d2e6;margin-bottom:10px}.notice b{color:#93c5fd}.notice.warn{background:rgba(250,204,21,.07);border-color:rgba(250,204,21,.35)}.notice.warn b{color:#fde68a}.notices{margin:-10px 0 34px}.fmt{display:inline-block;font-size:11px;font-weight:700;color:#c4d2e6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:3px 10px;margin:0 0 10px}.why{margin-bottom:34px!important}.foot{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);text-align:center;font-size:11.5px;color:#4e5f78}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+<div class="top"><div class="mark">C</div><span class="wm">Campaign Agent</span></div>
+<span class="tag"><span class="dot"></span>Testing</span>
+<h1>Freecash SOI, Meta</h1>
+<p class="sub">Research picked 3 of 5 angles. 3 bridge pages, ad copy ready to paste. Built and deployed with Claude Code.</p>
+<div class="meta"><span class="chip">Launched &middot; <b>Dec 28, 2026</b></span><span class="chip">Vertical &middot; <b>BizOpp (rewards)</b></span><span class="chip">EPC &middot; <b>$0.52</b></span><span class="chip">Payout &middot; <b>$6.00 SOI</b></span><span class="chip">Geo &middot; <b>US, UK, 21+</b></span><span class="chip">Test budget &middot; <b>$50</b></span><span class="chip">Traffic &middot; <b>Meta (Facebook + Instagram)</b></span><span class="chip">Affiliate link &middot; <b>Live, not click-tested</b></span></div>
+<div class="notices">
+<div class="notice warn"><b>Get creatives approved first:</b> the offer says "Must submit creatives for approval". Send your network manager the 6 image ads, the copy below and the 3 lander links, and wait for a yes before spending.</div>
+<div class="notice warn"><b>Make a separate BeMob campaign for Meta:</b> the link you gave carries Adsterra tags (<code>##PLACEMENT_ID##</code> and so on). Meta doesn't fill those, so the buttons use the clean link plus <code>?sub=&lt;angle&gt;</code>. If that BeMob campaign is set to Adsterra as its traffic source, Meta clicks will mix into your Adsterra stats. Create one with BeMob's Facebook traffic source and follow its token setup, then run <code>/swap-link freecash-2 &lt;new link&gt;</code>.</div>
+<div class="notice warn"><b>Test the click yourself:</b> the tracker could not be opened from the build environment. Open each page on a phone, tap through, and check the visit shows in BeMob with the right <code>sub</code>.</div>
+<div class="notice"><b>Meta policy:</b> no rule naming rewards or survey sites was found. Meta's economic-opportunity rules apply: describe how the product works, and never promise quick or easy earnings. Its personal-attributes rule also bars lines about the viewer's finances ("Need extra cash?"). Read from search excerpts, because Meta's policy pages couldn't be opened from here. No Special Ad Category seems to apply, since this is not a job, credit or housing offer. Don't describe it as work.</div>
+<div class="notice"><b>Ad set targeting:</b> ages 21 to 55, United States and United Kingdom only, all devices. Cap: 25 leads a day. Not allowed: email, incentivized traffic, brand bidding, or "get rewards to watch videos" as a pitch.</div>
+<div class="notice"><b>Brand risk:</b> Apple and Google removed the Freecash app in April 2026 after press reports on misleading ads, and the company blamed affiliate ads. Both have since restored it. Expect close checks on affiliates, so don't add amounts, income claims or the brand's name or logo.</div>
+<div class="notice warn"><b>Images:</b> Higgsfield is nearly out of credits (0.1 left), so no new images were made. All photos come from your existing Higgsfield library, and most also appear in your earlier campaigns. The ad photos are crops of wide shots enlarged to 1080 px, so they are slightly soft. Top up and run <code>/swap-image freecash-2 all</code> for a new set.</div>
+<div class="notice"><b>Publisher name:</b> "Everyday App Notes" is on all 3 pages, the logo and the legal pages. Rename it to match your domain with <code>/swap-logo freecash-2 &lt;name&gt;</code>.</div>
+</div>
+<h2>Why these angles</h2>
+<div class="why">
+<div class="sc on"><div class="sh"><b>Pain Point</b><span class="dots">4/5</span></div><p>Uncredited tasks, screen-outs and surprise ID checks lead the complaints. Naming them earns trust.</p></div>
+<div class="sc on"><div class="sh"><b>Curiosity</b><span class="dots">5/5</span></div><p>&quot;Which would you try first?&quot; is a light question that fits a social feed and needs no claim.</p></div>
+<div class="sc"><div class="sh"><b>Social Proof</b><span class="dots">3/5</span></div><p>Skipped: the company publishes user numbers, but this year&#x27;s press coverage makes them a weak lead.</p></div>
+<div class="sc"><div class="sh"><b>Fear</b><span class="dots">1/5</span></div><p>Skipped: nothing real happens to someone who doesn&#x27;t join a rewards site.</p></div>
+<div class="sc on"><div class="sh"><b>Direct Benefit</b><span class="dots">4/5</span></div><p>True with no amounts: one free account, several kinds of task, PayPal or gift cards.</p></div>
+</div>
+<h2>Landing pages</h2>
+<div class="cards">
+<a class="card" href="https://khanh97hg.github.io/landers/freecash-2/pain.html" target="_blank" rel="noopener" style="--c:#fb923c">
+<span class="thumb"><img src="https://khanh97hg.github.io/landers/freecash-2/img/pain-hero.webp" alt="" onerror="this.style.opacity=0"></span><div class="ch"><span class="badge">A</span><span class="nm">Pain Point Lander</span><span class="go">Open &#8599;</span></div><span class="fmt">Advertorial</span>
+<p>Names why rewards apps disappoint (screen-outs, missed terms, surprise ID checks), then gives a short checklist.</p><code>https://khanh97hg.github.io/landers/freecash-2/pain.html</code></a>
+<a class="card" href="https://khanh97hg.github.io/landers/freecash-2/curiosity.html" target="_blank" rel="noopener" style="--c:#38bdf8">
+<span class="thumb"><img src="https://khanh97hg.github.io/landers/freecash-2/img/curiosity-hero.webp" alt="" onerror="this.style.opacity=0"></span><div class="ch"><span class="badge">B</span><span class="nm">Curiosity Lander</span><span class="go">Open &#8599;</span></div><span class="fmt">Quiz</span>
+<p>&quot;Game, app or survey: which would you try first?&quot; Picture grid, 4 quick taps, then the task list.</p><code>https://khanh97hg.github.io/landers/freecash-2/curiosity.html</code></a>
+<a class="card" href="https://khanh97hg.github.io/landers/freecash-2/benefit.html" target="_blank" rel="noopener" style="--c:#4ade80">
+<span class="thumb"><img src="https://khanh97hg.github.io/landers/freecash-2/img/benefit-hero.webp" alt="" onerror="this.style.opacity=0"></span><div class="ch"><span class="badge">C</span><span class="nm">Direct Benefit Lander</span><span class="go">Open &#8599;</span></div><span class="fmt">Quiz</span>
+<p>Spare minutes, one free account for games, apps and surveys, and a reward you choose.</p><code>https://khanh97hg.github.io/landers/freecash-2/benefit.html</code></a>
+</div>
+<h2>Ad copy</h2>
+<div class="panel"><div class="tabs"><button class="tab on" data-t="Pain-Point" type="button" style="--c:#fb923c">Pain Point</button><button class="tab" data-t="Curiosity" type="button" style="--c:#38bdf8">Curiosity</button><button class="tab" data-t="Direct-Benefit" type="button" style="--c:#4ade80">Direct Benefit</button></div><div class="pane on" id="p-Pain-Point"><div class="lp">Lands on <a href="https://khanh97hg.github.io/landers/freecash-2/pain.html" target="_blank" rel="noopener">pain.html</a></div>
+<div class="grp"><h4>Image ads</h4><div class="adimgs"><figure class="adimg"><img src="ads/img/pain-feed-4x5.webp" alt="" loading="lazy"><figcaption><b>Feed 4:5</b><br>Facebook &amp; Instagram feed</figcaption><div class="dl"><a href="ads/img/pain-feed-4x5.webp" download>Download</a></div></figure><figure class="adimg"><img src="ads/img/pain-feed-1x1.webp" alt="" loading="lazy"><figcaption><b>Feed 1:1</b><br>Facebook, Instagram, Audience Network</figcaption><div class="dl"><a href="ads/img/pain-feed-1x1.webp" download>Download</a></div></figure></div></div>
+<div class="grp"><h4>Website URL and URL parameters (Ads Manager)</h4><ul><li><span class="t">https://khanh97hg.github.io/landers/freecash-2/pain.html</span><button class="cp" type="button">Copy</button></li><li><span class="t">subid={{adset.id}}&amp;placement_id={{placement}}&amp;campaign_id={{campaign.id}}&amp;banner_id={{ad.id}}</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Hooks (under 15 words)</h4><ul><li><span class="t">Rewards apps have rules. Most people find them too late.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Finished the task. No reward. The answer was in the terms.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Before you join another rewards site, check these four things.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>PAS body (Pain → Agitate → Solution)</h4><ul><li><span class="t">A rewards app looks simple until a survey ends early or a finished task never gets credited. Then the reason turns up in the small print: new players only, a deadline, an ID check. Our short guide covers what to read first, and shows a free site where games, apps and surveys sit in one account. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: primary text</h4><ul><li><span class="t">Rewards apps have rules, and they are easy to miss. Here are four things to check before joining one. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Surveys that end early. Game tasks for new players only. An ID check nobody mentioned. Most disappointment with rewards apps starts in the small print. This short guide shows what to read first and how a site with games, apps and surveys in one free account works. Rewards vary. It is not a job or an income. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">You reach the level on the last evening. You open the app to claim the reward, and there it is, one line you scrolled past on day one: new players only. You had installed that game two years ago.
+
+Nothing was hidden. It was just easy to miss.
+
+Before starting another task, take a few minutes to see what to check: the terms, the deadline, the cash-out page and the ID rule. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: headlines (≤40 characters)</h4><ul><li><span class="t">Rewards Apps: Read This Before You Join</span><button class="cp" type="button">Copy</button></li><li><span class="t">4 Things to Check on Any Rewards App</span><button class="cp" type="button">Copy</button></li><li><span class="t">The Small Print in Rewards Apps</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: descriptions (≤30 characters)</h4><ul><li><span class="t">Free to join. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">A short, plain guide.</span><button class="cp" type="button">Copy</button></li></ul></div>
+</div><div class="pane" id="p-Curiosity"><div class="lp">Lands on <a href="https://khanh97hg.github.io/landers/freecash-2/curiosity.html" target="_blank" rel="noopener">curiosity.html</a></div>
+<div class="grp"><h4>Image ads</h4><div class="adimgs"><figure class="adimg"><img src="ads/img/curiosity-feed-4x5.webp" alt="" loading="lazy"><figcaption><b>Feed 4:5</b><br>Facebook &amp; Instagram feed</figcaption><div class="dl"><a href="ads/img/curiosity-feed-4x5.webp" download>Download</a></div></figure><figure class="adimg"><img src="ads/img/curiosity-feed-1x1.webp" alt="" loading="lazy"><figcaption><b>Feed 1:1</b><br>Facebook, Instagram, Audience Network</figcaption><div class="dl"><a href="ads/img/curiosity-feed-1x1.webp" download>Download</a></div></figure></div></div>
+<div class="grp"><h4>Website URL and URL parameters (Ads Manager)</h4><ul><li><span class="t">https://khanh97hg.github.io/landers/freecash-2/curiosity.html</span><button class="cp" type="button">Copy</button></li><li><span class="t">subid={{adset.id}}&amp;placement_id={{placement}}&amp;campaign_id={{campaign.id}}&amp;banner_id={{ad.id}}</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Hooks (under 15 words)</h4><ul><li><span class="t">Game, app or survey: which would you try first?</span><button class="cp" type="button">Copy</button></li><li><span class="t">Why do game studios want everyday people to try their games?</span><button class="cp" type="button">Copy</button></li><li><span class="t">Pick one: a new game, a new app or a short survey.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>PAS body (Pain → Agitate → Solution)</h4><ul><li><span class="t">New games and apps launch every day, and most are never noticed. Studios need everyday people to try them, but few people know how that works. Pick what you would try first, answer 4 quick taps and see the tasks on a free rewards site: finish one under its terms and choose a reward. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: primary text</h4><ul><li><span class="t">A new game, a new app or a short survey: which would you try first? 4 quick taps to see how it works. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Game studios and brands want everyday people to try what they make. So they list tasks on rewards sites: reach a level, test an app, answer a survey. Members pick one, finish it under its terms and choose a reward. Which would you start with? Free to join. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">You open the list and there are three kinds of task. A puzzle game nobody has told you about. An app that wants first impressions. A survey about what is in your kitchen cupboard.
+
+You can only start one tonight. Which is it?
+
+Tap your answer and see how trying things out on a rewards site works. It is not a job, and rewards vary by task. Free to join. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: headlines (≤40 characters)</h4><ul><li><span class="t">Game, App or Survey: Which First?</span><button class="cp" type="button">Copy</button></li><li><span class="t">Which One Would You Try First?</span><button class="cp" type="button">Copy</button></li><li><span class="t">Who Tries Out New Games and Apps?</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: descriptions (≤30 characters)</h4><ul><li><span class="t">4 quick taps. Free to join.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Adults 21+. Rewards vary.</span><button class="cp" type="button">Copy</button></li></ul></div>
+</div><div class="pane" id="p-Direct-Benefit"><div class="lp">Lands on <a href="https://khanh97hg.github.io/landers/freecash-2/benefit.html" target="_blank" rel="noopener">benefit.html</a></div>
+<div class="grp"><h4>Image ads</h4><div class="adimgs"><figure class="adimg"><img src="ads/img/benefit-feed-4x5.webp" alt="" loading="lazy"><figcaption><b>Feed 4:5</b><br>Facebook &amp; Instagram feed</figcaption><div class="dl"><a href="ads/img/benefit-feed-4x5.webp" download>Download</a></div></figure><figure class="adimg"><img src="ads/img/benefit-feed-1x1.webp" alt="" loading="lazy"><figcaption><b>Feed 1:1</b><br>Facebook, Instagram, Audience Network</figcaption><div class="dl"><a href="ads/img/benefit-feed-1x1.webp" download>Download</a></div></figure></div></div>
+<div class="grp"><h4>Website URL and URL parameters (Ads Manager)</h4><ul><li><span class="t">https://khanh97hg.github.io/landers/freecash-2/benefit.html</span><button class="cp" type="button">Copy</button></li><li><span class="t">subid={{adset.id}}&amp;placement_id={{placement}}&amp;campaign_id={{campaign.id}}&amp;banner_id={{ad.id}}</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Hooks (under 15 words)</h4><ul><li><span class="t">Try a game or an app. Choose a reward.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Games, apps and surveys in one free account.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Coffee break? Try something new and choose a reward.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>PAS body (Pain → Agitate → Solution)</h4><ul><li><span class="t">A few spare minutes here and there usually go to scrolling. Nothing wrong with that, but there is nothing to show for it either. One free account puts games, apps and surveys in one place: pick a task, finish it under its terms and choose a reward such as PayPal or a gift card. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: primary text</h4><ul><li><span class="t">Games, apps and surveys in one free account. Pick a task, finish it, choose a reward. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">One free account, three kinds of task: play a new game, test an app or answer a survey. Each task shows its steps and its reward before you start. Finish it under its terms and choose PayPal or a gift card. For spare minutes, not an income. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">The kettle is on. You have a few minutes and a phone in your hand.
+
+You open one account and pick: a puzzle game, a new app, a short survey. You read the terms, start the one that suits you, and carry on with it later on the sofa. When the task is complete and credited, you choose a reward, such as PayPal or a gift card.
+
+It is a small extra for spare minutes, not a job. Free to join. Rewards vary. Adults 21+.</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: headlines (≤40 characters)</h4><ul><li><span class="t">Try Games and Apps. Choose a Reward.</span><button class="cp" type="button">Copy</button></li><li><span class="t">Games, Apps and Surveys in One Place</span><button class="cp" type="button">Copy</button></li><li><span class="t">Pick a Task, Then Pick a Reward</span><button class="cp" type="button">Copy</button></li></ul></div>
+<div class="grp"><h4>Meta: descriptions (≤30 characters)</h4><ul><li><span class="t">Free to join. Adults 21+.</span><button class="cp" type="button">Copy</button></li><li><span class="t">PayPal or gift cards.</span><button class="cp" type="button">Copy</button></li></ul></div>
+</div></div>
+<p class="foot">Generated by the Campaign Agent &middot; Claude Code</p>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+document.querySelectorAll('.tab,.pane').forEach(function(e){e.classList.remove('on')});
+t.classList.add('on');document.getElementById('p-'+t.dataset.t).classList.add('on');})});
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){
+var txt=b.previousElementSibling.textContent;
+var done=function(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1400)};
+if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,function(){})}})});
+</script>
+</body>
+</html>

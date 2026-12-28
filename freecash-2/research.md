@@ -5,7 +5,7 @@
 - **Vertical:** BizOpp (rewards / get-paid-to). No income or earnings claims in any angle.
 - **Slug:** `freecash-2`. `freecash/` is the same offer built for Adsterra Native.
 - **Offer rules (network page):** US and UK, all devices, ages 21 to 55, cap 25 actions a day. Allowed: contextual, display, search, social, native, mobile. Not allowed: email, incentive, brand bidding. Never pitch it as "get rewards to watch videos". **Creatives must be submitted for approval.**
-- **Link:** the link given carries Adsterra macros (`##PLACEMENT_ID##`...). Meta won't fill them and `#` cuts a URL short, so the pages use the clean link plus `?sub=<angle>`. Meta values arrive through URL parameters and the pass-through script. The tracker link was not reachable from the build environment, so it is untested.
+- **Link:** the link given carries Adsterra macros (`##PLACEMENT_ID##`...). Meta won't fill them and `#` cuts a URL short, so the pages use the clean link plus `?sub=<angle>`. Meta values arrive through URL parameters and the pass-through script. Tested Dec 28, 2026: the tracker redirects to the network with offer ID 26175. The page after that and the signup were not tested.
 
 ### Meta policy
 Read from search excerpts; Meta's own pages could not be opened from here.
